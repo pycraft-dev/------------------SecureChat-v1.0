@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.venv_wsl/
+**/.venv_wsl/
+ENV/
+env.bak/
+venv.bak/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Configs / secrets
+.env
+.env.local
+*.key
+*.pem
+secret_*
+
+# Logs / uploads / runtime
+backend/logs/
+backend/uploads/
+logs/
+uploads/
+*.log
+audit.log*
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Build artifacts
+build/
+dist/
+*.spec.bak
+desktop/build/
+desktop/dist/
+mobile/bin/
+mobile/.buildozer/
+*.exe
+*.msi
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local temp artifacts
+план
+
+# Allow test_data for demo
+!test_data/
+!**/test_data/

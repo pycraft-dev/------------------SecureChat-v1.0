@@ -1,0 +1,68 @@
+## Render.com Blueprint для SecureChat v2.0 (demo).
+##
+## Подключение:
+##   1) Push репозиторий на GitHub.
+##   2) Render Dashboard -> New -> Blueprint -> указать этот репозиторий.
+##   3) Render создаст managed PostgreSQL и web service из backend/Dockerfile.
+##   4) Переменные JWT_SECRET и AES_KEY_BASE64 будут сгенерированы автоматически.
+##   5) После первого деплоя — открыть Shell сервиса и выполнить:
+##        python -m scripts.seed_demo           # создаст демо-пользователей
+##        (или установите DEMO_SEED_ON_STARTUP=true, перезапустите, а потом вернуть false)
+##
+## ВНИМАНИЕ про хранилище:
+##   Render Free/Starter имеет ЭФЕМЕРНУЮ файловую систему — папки uploads и logs
+##   очищаются при каждом рестарте контейнера. Для боевого хранения вложений
+##   подключайте S3-совместимое хранилище (Cloudflare R2 / Backblaze B2) —
+##   см. docs/deployment.md раздел "Render/Railway".
+services:
+  - type: web
+    name: securechat-api
+    env: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    healthCheckPath: /health
+    envVars:
+      - key: APP_VERSION
+        value: 2.0.0
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8000"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_ACCESS_TTL_MIN
+        value: "30"
+      - key: JWT_REFRESH_TTL_DAYS
+        value: "14"
+      - key: AES_KEY_BASE64
+        generateValue: true
+      - key: AES_KEY_ID
+        value: v1
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: NOTIFY_ENABLED
+        value: "false"
+      - key: DEMO_SEED_ON_STARTUP
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: securechat-db
+          property: connectionString
+
+databases:
+  - name: securechat-db
+    databaseName: securechat
+    plan: free
+    region: frankfurt
